@@ -1,0 +1,6 @@
+scene_id,field_date,acquisition_date,acquisition_datetime,signed_day_offset,scene_cloud_cover,v1_valid_coverage,v2_valid_coverage,min_valid_coverage,passes_threshold,is_duplicate,rank,selected,abs_day_offset
+S2B_35TLG_20260603_0_L2A,2026-06-01,2026-06-03,2026-06-03T09:18:45.257000+00:00,2,24.577762,1.0,1.0,1.0,True,False,1.0,True,2
+S2B_35TLG_20260606_0_L2A,2026-06-06,2026-06-06,2026-06-06T09:28:40.828000+00:00,0,25.153545,1.0,1.0,1.0,True,False,1.0,True,0
+S2A_35TLG_20260610_0_L2A,2026-06-10,2026-06-10,2026-06-10T09:19:03.819000+00:00,0,6.390387,1.0,1.0,1.0,True,False,1.0,True,0
+S2C_35TLG_20260621_0_L2A,2026-06-22,2026-06-21,2026-06-21T09:28:43.388000+00:00,-1,11.68752,1.0,1.0,1.0,True,False,1.0,True,1
+S2C_35TLG_20260628_0_L2A,2026-06-27,2026-06-28,2026-06-28T09:18:47.832000+00:00,1,0.020385,1.0,1.0,1.0,True,False,1.0,True,1
