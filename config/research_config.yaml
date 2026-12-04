@@ -1,0 +1,51 @@
+# Research configuration (non-secret, no exact coordinates)
+project:
+  title: >-
+    Toward Resilient Agricultural Research: Exploring SEN2SR-Lite for Heat Stress
+    Assessment in Common Bean (Phaseolus vulgaris L.)
+  short_name: sen2sr-common-bean-heat-stress
+  language: en
+
+experiment:
+  crop_scientific: Phaseolus vulgaris L.
+  cultivar: Fiesta
+  country: Bulgaria
+  year: 2026
+  sowing_date: 2026-04-29
+  harvest_date: 2026-06-30
+  variants:
+    - V1
+    - V2
+  replications_per_variant: 4
+  plants_per_variant: 20
+
+vegetation_indices:
+  primary:
+    - NDVI
+    - SAVI
+    - MSAVI2
+  savi:
+    L: 0.5
+  sentinel2_bands:
+    red: B04
+    nir: B08
+
+sentinel2:
+  collection: sentinel-2-l2a
+  processing_level: L2A
+  max_scene_cloud_percent: 30
+  local_scl_valid_classes: [4, 5]
+  min_valid_area_fraction: 0.80
+  native_resolution_m: 10
+  target_super_resolution_m: 2.5
+
+quality_control:
+  scl_nearest_neighbor: true
+  remove_bare_soil: false
+
+paths:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  satellite_dir: data/satellite
+  outputs_dir: outputs
+  figures_dir: figures

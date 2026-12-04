@@ -1,0 +1,84 @@
+# ============================================================
+# Confidential / private experimental data
+# ============================================================
+# Original input files in the project root
+/Sen2sr_Lite_MATE.xlsx
+/bean variants v1_v2.kml
+*.xlsx
+*.xls
+*.kml
+*.kmz
+
+# Private raw, interim and processed data
+data/raw/
+data/interim/
+data/processed/
+data/satellite/
+
+# Generated private outputs, figures and exact geometry
+outputs/
+figures/
+*.geojson
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.tif
+*.tiff
+*.jp2
+*.img
+*.nc
+
+# Model weights and model cards
+models/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Internal working reports (may contain environment/system details)
+PHASE_*_REPORT.txt
+
+# Credentials and environment secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+secrets/
+credentials*
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Caches and build artefacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Notebook outputs pending confidentiality review
+*.nbconvert.ipynb
+
+# Logs
+*.log
+outputs/logs/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
