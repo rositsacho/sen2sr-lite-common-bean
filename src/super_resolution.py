@@ -108,8 +108,13 @@ LIMITATIONS = [
     "accuracy improvement is claimed.",
     "SEN2SR-Lite output can slightly exceed the physical reflectance range; "
     "values are preserved and documented, not silently clipped.",
-    "SCL masking is not applied in Phase 7; reconstructed indices belong to "
-    "Phase 8.",
+    "SCL classes 4 and 5 and raw-data validity are applied to the "
+    "reconstructed output using the native quality mask.",
+    "Invalid surrounding pixels may influence reconstruction because "
+    "SCL masking is applied after model inference.",
+    "The selected input normalization showed better native-grid "
+    "radiometric consistency than the alternative tested approach, "
+    "but the original training normalization remains unconfirmed.",
     "Field-data provenance remains unconfirmed.",
     "2026-06-15 has no selected satellite acquisition; no observation was "
     "generated for that date.",
