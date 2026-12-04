@@ -111,8 +111,10 @@ MATE_SOFT_UNI_SEN2SR_LITE/
 - Core: numpy, pandas, openpyxl, scipy, sympy, matplotlib, pyyaml, pytest.
 - Geospatial: geopandas, shapely, pyproj, rasterio.
 - Notebook: jupyter, ipykernel (kernel name `sen2sr-bean`).
-- The SEN2SR-Lite model stack (torch, mlstac, sen2sr, cubo) is **not installed yet**;
-  it will be added in a later, separately approved phase.
+- SEN2SR-Lite is installed and successfully executed
+  using CPU-based pretrained model inference.
+- Satellite acquisition uses the Earth Search STAC API.
+- Model dependencies are included in requirements.txt.
 
 ### Setup (Windows PowerShell)
 
@@ -144,3 +146,87 @@ measurements; model-generated spatial detail without independent high-resolution
 validation; limited statistical power. The study is exploratory and methodological, not
 a causal agronomic trial. Sentinel-2 does not measure leaf temperature, and NDVI, SAVI
 and MSAVI2 are not specific heat-stress diagnostics.
+
+
+## 10. Implementation status
+
+The following research components have been implemented:
+
+- Experimental data processing and validation.
+- Geospatial geometry and fractional pixel weighting.
+- Automated Sentinel-2 acquisition and quality control.
+- NDVI, SAVI and MSAVI2 calculation.
+- Symbolic differentiation and finite-difference verification.
+- Mixed-pixel and Taylor approximation experiments.
+- Temporal analysis and least-squares regression.
+- Pretrained SEN2SR-Lite CPU inference.
+- Native 10 m and reconstructed 2.5 m index comparison.
+- Radiometric and nonlinear aggregation analysis.
+- Physiological and satellite data integration.
+- Pearson and Spearman correlation analysis.
+- Leave-one-date-out sensitivity analysis.
+- Temporal matching sensitivity analysis.
+- Descriptive productivity analysis.
+
+## 11. Jupyter research notebook
+
+Main notebook:
+
+`notebooks/01_research_analysis.ipynb`
+
+The notebook contains:
+
+| Component | Count |
+|---|---:|
+| Total cells | 92 |
+| Scientific sections | 38 |
+| Markdown cells | 41 |
+| Python code cells | 51 |
+| Successfully executed code cells | 51 |
+| Execution errors | 0 |
+
+The notebook combines mathematical derivations,
+Python implementations, statistical analysis,
+scientific interpretation and methodological limitations.
+
+## 12. Automated testing
+
+Latest local verification:
+
+- 180 tests passed.
+- Zero failed tests.
+- One pending deprecation warning.
+
+Run the test suite:
+
+    python -m pytest -q
+
+## 13. Notebook execution
+
+After preparing the required private inputs,
+model assets and generated pipeline outputs:
+
+    python -m jupyter nbconvert --to notebook --execute notebooks/01_research_analysis.ipynb --output 01_research_analysis_executed.ipynb --ExecutePreprocessor.timeout=600
+
+The executed notebook is retained locally pending
+confidentiality review.
+
+## 14. Scientific validation status
+
+Successful software execution does not establish
+independent scientific validation.
+
+The following issues remain open:
+
+- Verification of field data provenance.
+- Verification of source reflectance offsets.
+- Confirmation of model training normalization.
+- Independent high-resolution spatial validation.
+- Final scientific bibliography verification.
+- Reproduction in a clean Python environment.
+
+Any synthetic or adjusted physiological observations
+must be explicitly identified and must not be presented
+as independently measured field observations.
+
+The study remains an exploratory methodological pilot.

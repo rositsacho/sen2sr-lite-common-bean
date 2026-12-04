@@ -82,3 +82,12 @@ outputs/logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Internal dependency snapshots
+PHASE_*_DEPENDENCIES_*.txt
+
+# Local source backups
+*.bak
+
+# Executed notebooks pending confidentiality review
+notebooks/*_executed.ipynb
