@@ -24,7 +24,8 @@ COLORS = {
 INDICES = ("NDVI", "SAVI", "MSAVI2")
 
 NOTE = (
-    "Exploratory analysis - field data provenance unconfirmed"
+    "Exploratory analysis - field data confirmed_empirical; "
+    "reconstructed indices model-derived with unconfirmed model normalization"
 )
 
 

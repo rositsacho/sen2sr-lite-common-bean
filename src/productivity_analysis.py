@@ -10,6 +10,8 @@ from src.correlation_analysis import (
     spearman_correlation,
 )
 
+from src.provenance import UNCONFIRMED_PROVENANCE_STATUS
+
 
 TABLE_DIR = Path("outputs/tables")
 PROCESSED_DIR = Path("data/processed")
@@ -59,6 +61,12 @@ def summarize_productivity(df):
 
     for variant, group in df.groupby("variant"):
 
+        provenance = (
+            group["provenance_status"].iloc[0]
+            if "provenance_status" in group.columns
+            else UNCONFIRMED_PROVENANCE_STATUS
+        )
+
         for variable in VARIABLES:
 
             x = group[variable].to_numpy(dtype=float)
@@ -83,7 +91,7 @@ def summarize_productivity(df):
                     if mean != 0
                     else np.nan
                 ),
-                "provenance_status": "unconfirmed",
+                "provenance_status": provenance,
                 "interpretation": "descriptive_only",
             })
 
@@ -124,12 +132,18 @@ def productivity_correlations(df):
         x = group["pod_count"]
         y = group["yield_g"]
 
+        provenance = (
+            group["provenance_status"].iloc[0]
+            if "provenance_status" in group.columns
+            else UNCONFIRMED_PROVENANCE_STATUS
+        )
+
         records.append({
             "variant": variant,
             "n_plants": len(group),
             "pearson_r": pearson_correlation(x, y),
             "spearman_rho": spearman_correlation(x, y),
-            "provenance_status": "unconfirmed",
+            "provenance_status": provenance,
             "interpretation": "descriptive_only",
         })
 

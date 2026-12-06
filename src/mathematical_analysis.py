@@ -15,7 +15,8 @@ This module combines:
 The mixed-pixel experiments are synthetic mathematical experiments, not field
 observations. The temporal analysis uses the actual five satellite acquisitions
 and preserves the unresolved 2026-06-15 field-date match. No value is silently
-clipped, no observation is fabricated, and provenance remains "unconfirmed".
+clipped and no observation is fabricated. Field data are ``confirmed_empirical``;
+synthetic experiments and satellite processing provenance are tracked separately.
 """
 
 from __future__ import annotations
@@ -35,6 +36,10 @@ import scipy.stats as stats
 import sympy as sp
 
 from . import vegetation_indices as vi
+from .provenance import (
+    SATELLITE_PROVENANCE_STATUS,
+    SYNTHETIC_PROVENANCE_STATUS,
+)
 
 DEFAULT_SUMMARY_CSV = Path("outputs/tables/native_index_summary.csv")
 DEFAULT_SELECTED_CSV = Path("outputs/tables/selected_acquisitions.csv")
@@ -58,8 +63,8 @@ ALL_FIELD_DATES: tuple[str, ...] = (
     "2026-06-27",
 )
 UNRESOLVED_FIELD_DATE = "2026-06-15"
-PROVENANCE_STATUS = "unconfirmed"
-SYNTHETIC_PROVENANCE = "synthetic_mathematical_experiment"
+PROVENANCE_STATUS = SATELLITE_PROVENANCE_STATUS
+SYNTHETIC_PROVENANCE = SYNTHETIC_PROVENANCE_STATUS
 
 REFLECTANCE_MIN = 0.02
 REFLECTANCE_MAX = 0.80
@@ -1690,7 +1695,8 @@ def plot_temporal_changes(
         0.5,
         0.005,
         "Dashed lines are descriptive least-squares fits. Five satellite dates; "
-        "potential temporal dependence; provenance unconfirmed.",
+        "potential temporal dependence; indices are satellite_derived and model "
+        "normalization remains unconfirmed.",
         ha="center",
         va="bottom",
         fontsize=8,
@@ -1798,7 +1804,8 @@ def plot_nonlinear_aggregation(
         0.5,
         0.005,
         "Positive values mean the mean of pixel indices exceeds the index "
-        "computed from mean reflectance; actual pixels, provenance unconfirmed.",
+        "computed from mean reflectance; actual pixels are satellite_derived and "
+        "model normalization remains unconfirmed.",
         ha="center",
         va="bottom",
         fontsize=8,

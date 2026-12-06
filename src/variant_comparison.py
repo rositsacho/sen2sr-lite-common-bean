@@ -10,6 +10,11 @@ from src.correlation_analysis import (
     spearman_correlation,
 )
 
+from src.provenance import (
+    MODEL_NORMALIZATION_PROVENANCE_STATUS,
+    unique_label,
+)
+
 
 TABLE_DIR = Path("outputs/tables")
 
@@ -91,7 +96,11 @@ def compare_variants(df):
             - result[f"{index}_10m_difference"]
         )
 
-    result["provenance_status"] = "unconfirmed"
+    result["provenance_status"] = (
+        unique_label(df["provenance_status"])
+        if "provenance_status" in df.columns
+        else MODEL_NORMALIZATION_PROVENANCE_STATUS
+    )
     result["interpretation"] = "exploratory_only"
 
     return result.sort_values(
@@ -102,6 +111,12 @@ def compare_variants(df):
 def calculate_contrast_correlations(df):
 
     records = []
+
+    provenance = (
+        unique_label(df["provenance_status"])
+        if "provenance_status" in df.columns
+        else MODEL_NORMALIZATION_PROVENANCE_STATUS
+    )
 
     thermal = "leaf_temperature_c_mean_difference"
 
@@ -127,7 +142,7 @@ def calculate_contrast_correlations(df):
                     pairs[thermal],
                     pairs[spectral],
                 ),
-                "provenance_status": "unconfirmed",
+                "provenance_status": provenance,
                 "interpretation": "exploratory_only",
             })
 

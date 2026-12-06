@@ -119,6 +119,9 @@ The unit interval is used here as a diagnostic criterion.
 - Fractional overlap does not eliminate mixed-pixel effects.
 - SCL masking is applied after model inference.
 - No satellite observation was generated for 2026-06-15.
-- Field-data provenance remains unconfirmed.
+- Field data provenance is confirmed_empirical; native and reconstructed index
+  provenance remains separate and is not an empirical field measurement.
+- Model-normalization assumptions remain unconfirmed.
+- Reconstructed 2.5 m resolution is not independently validated spatial accuracy.
 - V1 and V2 are spatially grouped experimental zones.
 - Results are exploratory and do not establish causal effects.

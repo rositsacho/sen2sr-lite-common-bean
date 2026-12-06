@@ -6,11 +6,12 @@ import numpy as np
 import pandas as pd
 import rasterio
 
+from src.provenance import RECONSTRUCTED_PROVENANCE_STATUS
+
 from src.vegetation_indices import (
     INDEX_NAMES,
     DEFAULT_SELECTED_CSV,
     DEFAULT_SAVI_L,
-    PROVENANCE_STATUS,
     SUMMARY_COLUMNS,
     compute_index,
     load_geometries,

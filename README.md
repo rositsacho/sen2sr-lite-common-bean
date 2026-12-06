@@ -1,14 +1,23 @@
-# Toward Resilient Agricultural Research: Exploring SEN2SR-Lite for Heat Stress Assessment in Common Bean (*Phaseolus vulgaris* L.)
+# Toward Resilient Agricultural Research in Small Experimental Fields: Exploring SEN2SR-Lite for Monitoring Common Bean under Field Heat Exposure and Water-Saving Irrigation
 
-This repository contains a reproducible, exploratory research project that combines
+*Common bean (*Phaseolus vulgaris* L.), cultivar Fiesta — exploratory pilot study, 2026.*
+
+This repository contains a reproducible, exploratory pilot study that combines
 field-based plant physiological measurements with Sentinel-2 satellite observations
 and the pretrained SEN2SR-Lite super-resolution model. The study investigates the
 mathematical behaviour of three vegetation indices (NDVI, SAVI, MSAVI2) over a small
-common bean experimental area and explores their relationship with leaf and air
-temperature observations during reproductive development.
+common bean experimental area under field heat exposure and a water-saving irrigation
+regime, and explores their relationship with leaf and air temperature observations
+during reproductive development. The work focuses on research resilience and the
+practical application of SEN2SR-Lite in small experimental fields. It is **not** a
+validation of the SEN2SR-Lite model, and reconstructed imagery is treated as
+model-derived rather than independently observed high-resolution data.
 
-> **Status:** Phase 1 — repository, environment and documentation initialized.
-> No satellite data have been acquired yet. No scientific results are reported here.
+> **Status:** Final research workflow complete. Field data provenance has been
+> confirmed by the data owner, analytical tables and figures have been
+> regenerated, and the research notebook executes end-to-end. The study remains
+> an exploratory methodological pilot; reconstructed spatial resolution is not
+> independently validated spatial accuracy.
 
 ---
 
@@ -55,13 +64,21 @@ inconclusive findings are acceptable.
 
 ## 4. Data sources
 
-1. **Field observations** — an experimental workbook containing leaf temperatures, air
-   temperatures, phenological stages and confirmed productivity measurements for two
-   anonymous variants (V1, V2) of common bean (*Phaseolus vulgaris* L., cultivar Fiesta),
-   Maritsa Vegetable Crops Research Institute, Bulgaria, 2026.
+1. **Field observations** — the confirmed authoritative experimental workbook
+   containing measured leaf temperatures, air temperatures, phenological stages and
+   productivity records for two anonymous variants (V1, V2) of common bean
+   (*Phaseolus vulgaris* L., cultivar Fiesta), Maritsa Vegetable Crops Research
+   Institute, Bulgaria, 2026. The researcher confirmed the empirical origin of
+   this authoritative workbook; the confirmation was researcher-provided and was
+   not independently verified by this project. These records are labelled
+   `confirmed_empirical`. Variant labels are anonymised and treatment definitions
+   are confidential.
 2. **Sentinel-2 Level-2A surface reflectance** — acquired through a documented automated
-   workflow (planned).
+   workflow.
 
+The field trial is described as operating under field heat exposure and a water-saving
+irrigation regime. Irrigation scheduling, treatment definitions and any treatment-level
+comparison remain confidential and are not used as analytical covariates in this pilot.
 Supporting geometry is provided by a KML file with two experimental polygons. The
 super-resolved imagery is derived from Sentinel-2 and is **not** an independent data
 source. Raw experimental data and exact field coordinates are confidential and are
@@ -145,7 +162,7 @@ vegetation/soil pixels; temporal mismatch between satellite overpasses and field
 measurements; model-generated spatial detail without independent high-resolution
 validation; limited statistical power. The study is exploratory and methodological, not
 a causal agronomic trial. Sentinel-2 does not measure leaf temperature, and NDVI, SAVI
-and MSAVI2 are not specific heat-stress diagnostics.
+and MSAVI2 are not direct diagnostics of field heat exposure.
 
 
 ## 10. Implementation status
@@ -193,7 +210,7 @@ scientific interpretation and methodological limitations.
 
 Latest local verification:
 
-- 180 tests passed.
+- 181 tests passed.
 - Zero failed tests.
 - One pending deprecation warning.
 
@@ -208,25 +225,38 @@ model assets and generated pipeline outputs:
 
     python -m jupyter nbconvert --to notebook --execute notebooks/01_research_analysis.ipynb --output 01_research_analysis_executed.ipynb --ExecutePreprocessor.timeout=600
 
-The executed notebook is retained locally pending
-confidentiality review.
+The executed notebook is retained locally pending final
+confidentiality review. Latest local verification: all 51 code
+cells executed, zero execution errors, and no stored outputs were
+present in the source notebook before execution.
 
 ## 14. Scientific validation status
 
 Successful software execution does not establish
 independent scientific validation.
 
+Resolved:
+
+- Field data provenance is `confirmed_empirical` for the authoritative workbook
+  (researcher-provided confirmation, not independently verified). Other workbooks
+  are not automatically classified as empirical.
+- Native satellite indices are labelled `satellite_derived`; reconstructed 2.5 m
+  products are labelled `model_reconstructed`. Neither is treated as a field
+  measurement or an independent high-resolution observation.
+
 The following issues remain open:
 
-- Verification of field data provenance.
 - Verification of source reflectance offsets.
-- Confirmation of model training normalization.
-- Independent high-resolution spatial validation.
+- Confirmation of model training normalization (tracked separately from field
+  provenance).
+- Independent high-resolution spatial validation: the 2.5 m grid is a
+  reconstructed resolution, not independently validated spatial accuracy.
 - Final scientific bibliography verification.
 - Reproduction in a clean Python environment.
 
-Any synthetic or adjusted physiological observations
-must be explicitly identified and must not be presented
-as independently measured field observations.
+Synthetic mixed-pixel and Taylor experiments are labelled
+`synthetic_mathematical_experiment` and are never presented as independently
+measured field observations. Model-normalization uncertainty is labelled
+separately and does not downgrade the confirmed field provenance.
 
 The study remains an exploratory methodological pilot.

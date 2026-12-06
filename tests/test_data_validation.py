@@ -62,10 +62,10 @@ def test_get_cell_value_resolves_merged_range():
     assert dv.get_cell_value(worksheet, 10, "A") is None
 
 
-def test_provenance_default_is_unconfirmed(parsed):
+def test_provenance_default_is_confirmed_empirical(parsed):
     datasets, checks = parsed
     leaf = datasets["field_leaf_temperature"]
-    assert (leaf["provenance_status"] == "unconfirmed").all()
+    assert (leaf["provenance_status"] == "confirmed_empirical").all()
 
 
 def test_provenance_is_configurable(parsed):

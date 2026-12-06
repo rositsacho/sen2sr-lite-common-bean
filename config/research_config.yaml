@@ -19,6 +19,16 @@ experiment:
   replications_per_variant: 4
   plants_per_variant: 20
 
+data_provenance:
+  field_workbook: Sen2sr_Lite_MATE.xlsx
+  field_status: confirmed_empirical
+  field_confirmation: researcher_provided_not_independently_verified
+  satellite_status: satellite_derived
+  reconstructed_status: model_reconstructed
+  synthetic_status: synthetic_mathematical_experiment
+  model_normalization_status: unconfirmed_model_normalization
+  reconstructed_spatial_accuracy: not_independently_validated
+
 vegetation_indices:
   primary:
     - NDVI

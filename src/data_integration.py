@@ -5,6 +5,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .provenance import (
+    MODEL_NORMALIZATION_PROVENANCE_STATUS,
+    integrated_status,
+)
+
 
 TABLE_DIR = Path("outputs/tables")
 PROCESSED_DIR = Path("data/processed")
@@ -178,10 +183,18 @@ def integrate(leaf, weather, native, reconstructed, selected):
             - result[f"{name}_10m"]
         )
 
-    result["provenance_status"] = "unconfirmed"
+    result["satellite_provenance_status"] = (
+        MODEL_NORMALIZATION_PROVENANCE_STATUS
+    )
+
+    result["provenance_status"] = integrated_status(
+        result["leaf_provenance_status"].iloc[0],
+        result["weather_provenance_status"].iloc[0],
+        MODEL_NORMALIZATION_PROVENANCE_STATUS,
+    )
 
     result["analysis_status"] = (
-        "exploratory_pending_provenance_verification"
+        "exploratory_confirmed_field_data_unverified_model_normalization"
     )
 
     index_columns = [

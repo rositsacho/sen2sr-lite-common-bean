@@ -17,8 +17,10 @@ Design principles
 * Original cell references are preserved for every value (sheet, row, column).
 * Numeric values stored as text (including floating-point artefacts such as
   ``18.399999999999999``) are coerced to floats and rounded.
-* Provenance is *configurable* and defaults to ``"unconfirmed"``. The absence of
-  annotations does not make a record empirical.
+* Provenance is configurable. Only the confirmed authoritative workbook is
+  labelled ``confirmed_empirical`` by default; any other workbook defaults to
+  ``unconfirmed`` so unrelated or synthetic workbooks are never promoted to
+  empirical status automatically.
 * Leaf-temperature identifiers (``L1..L20``) and productivity identifiers
   (``P1..P20``) are kept in separate namespaces and are never assumed to refer
   to the same physical plants.
@@ -44,7 +46,10 @@ SHEET_NAME = "Лист1"
 DEFAULT_WORKBOOK = Path("data/raw/Sen2sr_Lite_MATE.xlsx")
 DEFAULT_OUTPUT_DIR = Path("data/processed")
 DEFAULT_PROVENANCE_STATUS = "unconfirmed"
-
+CONFIRMED_PROVENANCE_STATUS = "confirmed_empirical"
+CONFIRMED_WORKBOOK = (
+    Path(__file__).resolve().parents[1] / "data" / "raw" / "Sen2sr_Lite_MATE.xlsx"
+)
 HEADER_ROW = 3
 DATE_COLUMN = "C"
 PHENOLOGY_COLUMN = "B"
@@ -187,6 +192,28 @@ def load_sheet(workbook_path: str | Path, sheet_name: str = SHEET_NAME) -> Any:
             f"Sheet {sheet_name!r} not found; available: {workbook.sheetnames}"
         )
     return workbook[sheet_name]
+
+
+def resolve_provenance_status(
+    workbook_path: str | Path, provenance_status: str | None = None
+) -> str:
+    """Resolve the provenance label for a workbook.
+
+    An explicit ``provenance_status`` always wins. Otherwise only the confirmed
+    authoritative workbook receives ``confirmed_empirical``; every other
+    workbook is treated as ``unconfirmed``. This prevents synthetic, test or
+    third-party workbooks from being promoted to empirical status implicitly.
+    """
+    if provenance_status is not None and str(provenance_status).strip():
+        return str(provenance_status).strip()
+    try:
+        candidate = Path(workbook_path).resolve()
+        confirmed = CONFIRMED_WORKBOOK.resolve()
+    except OSError:
+        return DEFAULT_PROVENANCE_STATUS
+    if candidate == confirmed:
+        return CONFIRMED_PROVENANCE_STATUS
+    return DEFAULT_PROVENANCE_STATUS
 
 
 def discover_variant_blocks(
@@ -570,9 +597,15 @@ def validate_datasets(
 def build_datasets(
     workbook_path: str | Path = DEFAULT_WORKBOOK,
     sheet_name: str = SHEET_NAME,
-    provenance_status: str = DEFAULT_PROVENANCE_STATUS,
+    provenance_status: str | None = None,
 ) -> tuple[dict[str, pd.DataFrame], list[Check]]:
-    """Parse the workbook and return datasets plus validation checks."""
+    """Parse the workbook and return datasets plus validation checks.
+
+    When ``provenance_status`` is omitted, the confirmed authoritative workbook
+    is labelled ``confirmed_empirical`` and all other workbooks default to
+    ``unconfirmed``.
+    """
+    provenance_status = resolve_provenance_status(workbook_path, provenance_status)
     ws = load_sheet(workbook_path, sheet_name)
     variant_blocks = discover_variant_blocks(ws)
     harvest_rows = {
@@ -640,8 +673,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR))
     parser.add_argument(
         "--provenance-status",
-        default=DEFAULT_PROVENANCE_STATUS,
-        help="Provenance label assigned to parsed records (default: unconfirmed).",
+        default=None,
+        help=(
+            "Provenance label assigned to parsed records. When omitted, only "
+            f"the confirmed workbook receives {CONFIRMED_PROVENANCE_STATUS}; "
+            f"other workbooks default to {DEFAULT_PROVENANCE_STATUS}."
+        ),
     )
     parser.add_argument(
         "--no-write", action="store_true", help="Validate without writing CSV files."

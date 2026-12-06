@@ -184,7 +184,7 @@ def test_real_leaf_summary_shape() -> None:
     leaf = ph.load_leaf_temperature(REAL_LEAF)
     summary = ph.build_leaf_summary(leaf)
     assert len(summary) == 2 * 6 * len(ph.LEAF_VARIABLES)
-    assert (summary["provenance_status"] == "unconfirmed").all()
+    assert (summary["provenance_status"] == "confirmed_empirical").all()
     assert summary["n"].sum() == 240 * len(ph.LEAF_VARIABLES)
 
 

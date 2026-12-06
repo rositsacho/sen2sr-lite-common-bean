@@ -200,10 +200,14 @@ module testing:
 - No independent high-resolution reference imagery.
 - Reconstructed pixels are not independent samples.
 - Model training normalization remains unconfirmed.
-- Field data provenance remains unconfirmed.
-- Generated or adjusted field observations must be
-  explicitly identified as synthetic and must not
-  be presented as empirical measurements.
+- Field data provenance is confirmed_empirical: the data
+  owner confirmed the empirical origin of the current
+  authoritative field workbook.
+- Synthetic mixed-pixel and Taylor experiments remain
+  labelled synthetic and are never presented as empirical
+  field measurements.
+- Reconstructed spatial resolution is not independently
+  validated spatial accuracy.
 - Correlation does not establish causation.
 - No independent plant-level thermal-productivity
   linkage is available.
@@ -218,6 +222,8 @@ SEN2SR-Lite provides reconstructed spatial detail
 while maintaining close agreement with native
 zone-level vegetation index summaries.
 
-Further independent validation and confirmed field
-measurements are required before drawing empirical
-conclusions about heat stress assessment.
+Further independent validation of reconstructed spatial
+detail is required before drawing empirical conclusions
+about heat stress assessment. The field measurements
+themselves are now confirmed, but the study design
+remains exploratory and non-causal.

@@ -305,6 +305,8 @@ def _prepare_matplotlib() -> Any:
 
 def _provenance_note(frame: pd.DataFrame) -> str:
     status = _provenance_label(frame["provenance_status"])
+    if status == "confirmed_empirical":
+        return "Field data provenance: confirmed_empirical (confirmed by data owner)"
     return f"Data provenance: {status} (not empirically confirmed)"
 
 

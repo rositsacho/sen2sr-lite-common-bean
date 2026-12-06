@@ -141,7 +141,7 @@ def summarize_sensitivity(details):
                 "max_absolute_deviation": max_deviation,
                 "most_influential_date": influential_date,
                 "sign_reversals": sign_changes,
-                "provenance_status": "unconfirmed",
+                "provenance_status": group["provenance_status"].iloc[0],
                 "interpretation": "exploratory_only",
             })
 

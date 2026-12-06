@@ -34,6 +34,7 @@ from rasterio.warp import reproject
 from shapely.geometry import Polygon, box
 
 from .geometry import parse_kml_polygons
+from .provenance import FIELD_PROVENANCE_STATUS, SATELLITE_PROVENANCE_STATUS
 
 DEFAULT_SELECTED_CSV = Path("outputs/tables/selected_acquisitions.csv")
 DEFAULT_RASTER_DIR = Path("data/raw/sentinel2")
@@ -61,7 +62,7 @@ EXPECTED_SCALE = 1.0 / 10_000.0
 EXPECTED_OFFSET = -0.1
 SCALE_TOLERANCE = 1e-9
 ZERO_TOLERANCE = 1e-12
-PROVENANCE_STATUS = "unconfirmed"
+PROVENANCE_STATUS = SATELLITE_PROVENANCE_STATUS
 
 VARIANT_COLORS = {"V1": "#1f77b4", "V2": "#ff7f0e"}
 
@@ -767,6 +768,8 @@ def build_metadata(
             "std_ddof": 1,
         },
         "provenance_status": PROVENANCE_STATUS,
+        "field_data_provenance_status": FIELD_PROVENANCE_STATUS,
+        "satellite_processing_provenance_status": PROVENANCE_STATUS,
         "limitations": [
             "Pixels are not independent observations.",
             "SCL classes 4 and 5 only; other classes masked to NaN.",
@@ -874,8 +877,8 @@ def plot_temporal_profiles(
         figure.text(
             0.5,
             0.005,
-            "Field-data provenance: unconfirmed. Error bars show pixel SD; "
-            "pixels are not independent observations.",
+            "Field data provenance: confirmed_empirical. Error bars show "
+            "pixel SD; pixels are not independent observations.",
             ha="center",
             va="bottom",
             fontsize=8,
@@ -950,7 +953,7 @@ def plot_comparative_maps(
         0.5,
         0.005,
         "Relative axes; absolute coordinates withheld. "
-        "Field-data provenance: unconfirmed.",
+        "Field data provenance: confirmed_empirical.",
         ha="center",
         va="bottom",
         fontsize=8,

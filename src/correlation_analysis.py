@@ -5,6 +5,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .provenance import (
+    MODEL_NORMALIZATION_PROVENANCE_STATUS,
+    unique_label,
+)
+
 
 TABLE_DIR = Path("outputs/tables")
 
@@ -77,6 +82,12 @@ def calculate_correlations(df):
 
     for variant, group in df.groupby("variant"):
 
+        provenance = (
+            unique_label(group["provenance_status"])
+            if "provenance_status" in group.columns
+            else MODEL_NORMALIZATION_PROVENANCE_STATUS
+        )
+
         for index in INDEX_NAMES:
 
             for resolution in RESOLUTIONS:
@@ -103,7 +114,7 @@ def calculate_correlations(df):
                         "n_paired_dates": len(pairs),
                         "pearson_r": pearson,
                         "spearman_rho": spearman,
-                        "provenance_status": "unconfirmed",
+                        "provenance_status": provenance,
                         "interpretation": "exploratory_only",
                     })
 

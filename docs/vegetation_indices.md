@@ -110,8 +110,11 @@ Mean pixel-centre index values from the current run:
 | 2026-06-27 | V1 | 0.6168 | 0.3683 | 0.3429 |
 | 2026-06-27 | V2 | 0.4284 | 0.2501 | 0.2222 |
 
-These are descriptive values only. Field-data provenance remains `unconfirmed`,
-and no causal or yield claim is made.
+These are descriptive values only. Field data provenance is
+`confirmed_empirical` (confirmed by the data owner). The native index values are
+derived from Sentinel-2 L2A reflectance and are **not** empirical field
+measurements; their satellite-processing provenance is tracked separately. No
+causal or yield claim is made.
 
 ## 8. Running and testing
 

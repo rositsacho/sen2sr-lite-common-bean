@@ -40,6 +40,7 @@ import torch.nn.functional as F
 from rasterio.transform import Affine
 
 from . import vegetation_indices as vi
+from .provenance import RECONSTRUCTED_PROVENANCE_STATUS
 
 DEFAULT_MODEL_DIR = Path("models/SEN2SRLite_NonReference_RGBN_x4")
 DEFAULT_SELECTED_CSV = Path("outputs/tables/selected_acquisitions.csv")
@@ -100,7 +101,7 @@ MODEL_INPUT_NORMALIZATION = (
 MODEL_OUTPUT_UNITS = (
     "physical reflectance = model output + offset (offset = -0.1)"
 )
-PROVENANCE_STATUS = "unconfirmed"
+PROVENANCE_STATUS = RECONSTRUCTED_PROVENANCE_STATUS
 
 LIMITATIONS = [
     "Reconstructed pixels are model estimates, not independent measurements.",
@@ -115,7 +116,8 @@ LIMITATIONS = [
     "The selected input normalization showed better native-grid "
     "radiometric consistency than the alternative tested approach, "
     "but the original training normalization remains unconfirmed.",
-    "Field-data provenance remains unconfirmed.",
+    "Field-data provenance is confirmed_empirical; model-normalization and "
+    "reconstructed spatial accuracy remain unconfirmed.",
     "2026-06-15 has no selected satellite acquisition; no observation was "
     "generated for that date.",
 ]

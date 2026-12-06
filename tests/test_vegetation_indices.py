@@ -392,7 +392,7 @@ def test_run_pipeline_end_to_end(tmp_path: Path) -> None:
     assert (summary["polygon_pixels"] == 4).all()
     assert (summary["scl_valid_pixels"] == 4).all()
     assert summary["scl_valid_coverage"].eq(1.0).all()
-    assert summary["provenance_status"].eq("unconfirmed").all()
+    assert summary["provenance_status"].eq(vi.PROVENANCE_STATUS).all()
 
     ndvi_mean = summary.loc[summary["index"] == "NDVI", "mean"]
     assert np.allclose(ndvi_mean, 1.0)
@@ -409,6 +409,6 @@ def test_run_pipeline_end_to_end(tmp_path: Path) -> None:
     assert metadata["savi_l"] == pytest.approx(0.5)
     assert metadata["reflectance"]["applied_exactly_once"] is True
     assert metadata["reflectance"]["negative_reflectance_clipped"] is False
-    assert metadata["provenance_status"] == "unconfirmed"
+    assert metadata["provenance_status"] == vi.PROVENANCE_STATUS
     assert len(metadata["scenes"]) == 1
     assert metadata["scenes"][0]["grid"]["resolution_m"] == 10.0

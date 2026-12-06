@@ -87,13 +87,25 @@ def _checks_by_name(checks):
 
 def test_synthetic_workbook_parses_cleanly(tmp_path):
     path = make_synthetic_workbook(tmp_path / "synthetic.xlsx")
-    datasets, checks = dv.build_datasets(path)
+    datasets, checks = dv.build_datasets(path, provenance_status="unconfirmed")
     errors = [c for c in checks if c.severity == "error" and not c.passed]
     assert not errors, dv.format_checks(errors)
     assert len(datasets["field_leaf_temperature"]) == 240
     assert len(datasets["weather_observations"]) == 6
     assert len(datasets["productivity"]) == 40
     assert (datasets["field_leaf_temperature"]["provenance_status"] == "unconfirmed").all()
+
+
+def test_synthetic_workbook_default_is_not_empirical(tmp_path):
+    path = make_synthetic_workbook(tmp_path / "synthetic.xlsx")
+    datasets, _ = dv.build_datasets(path)
+    assert (
+        datasets["field_leaf_temperature"]["provenance_status"] == "unconfirmed"
+    ).all()
+    assert (
+        datasets["weather_observations"]["provenance_status"] == "unconfirmed"
+    ).all()
+    assert (datasets["productivity"]["provenance_status"] == "unconfirmed").all()
 
 
 def test_synthetic_variant_blocks_discovered_from_merges(tmp_path):
@@ -107,7 +119,7 @@ def test_synthetic_variant_blocks_discovered_from_merges(tmp_path):
 
 def test_synthetic_header_ids_validated(tmp_path):
     path = make_synthetic_workbook(tmp_path / "synthetic.xlsx")
-    _, checks = dv.build_datasets(path)
+    _, checks = dv.build_datasets(path, provenance_status="unconfirmed")
     by_name = _checks_by_name(checks)
     assert by_name["leaf_header_ids_match"].passed
     assert by_name["productivity_header_ids_match"].passed
@@ -117,7 +129,7 @@ def test_synthetic_missing_productivity_flagged(tmp_path):
     path = make_synthetic_workbook(
         tmp_path / "synthetic.xlsx", drop_pod_cell=(10, 28)
     )
-    _, checks = dv.build_datasets(path)
+    _, checks = dv.build_datasets(path, provenance_status="unconfirmed")
     by_name = _checks_by_name(checks)
     assert not by_name["productivity_missing_values"].passed
 
@@ -126,14 +138,14 @@ def test_synthetic_non_integer_pod_flagged(tmp_path):
     path = make_synthetic_workbook(
         tmp_path / "synthetic.xlsx", non_integer_pod=True
     )
-    _, checks = dv.build_datasets(path)
+    _, checks = dv.build_datasets(path, provenance_status="unconfirmed")
     by_name = _checks_by_name(checks)
     assert not by_name["pod_count_integer"].passed
 
 
 def test_synthetic_meteorological_inconsistency_flagged(tmp_path):
     path = make_synthetic_workbook(tmp_path / "synthetic.xlsx", tair=35.0)
-    _, checks = dv.build_datasets(path)
+    _, checks = dv.build_datasets(path, provenance_status="unconfirmed")
     by_name = _checks_by_name(checks)
     assert not by_name["meteorological_consistency"].passed
 
@@ -142,7 +154,7 @@ def test_synthetic_wrong_harvest_date_flagged(tmp_path):
     path = make_synthetic_workbook(
         tmp_path / "synthetic.xlsx", harvest_date="01.07.2026"
     )
-    _, checks = dv.build_datasets(path)
+    _, checks = dv.build_datasets(path, provenance_status="unconfirmed")
     by_name = _checks_by_name(checks)
     assert not by_name["harvest_date_expected"].passed
 

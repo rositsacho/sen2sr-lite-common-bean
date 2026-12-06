@@ -44,8 +44,8 @@ One row per valid leaf-temperature observation (expected: 240 = 6 dates × 20 pl
 | `air_tmin_c` | float | °C | Minimum air temperature for the date. |
 | `air_tmax_c` | float | °C | Maximum air temperature for the date. |
 | `air_temperature_12_14_c` | float | °C | Air temperature recorded 12:00–14:00. |
-| `delta_temperature_c` | float | °C | `leaf_temperature_c − air_temperature_12_14_c`. |
-| `provenance_status` | string | – | Provenance label (default `unconfirmed`). |
+| `delta_temperature_c` | float | °C | Derived variable: `leaf_temperature_c − air_temperature_12_14_c`. |
+| `provenance_status` | string | – | `confirmed_empirical` for the confirmed authoritative workbook; `unconfirmed` for other workbooks. |
 | `source_sheet` | string | – | Source worksheet (`Лист1`). |
 | `source_row` | int | – | Workbook row of the value. |
 | `source_column` | string | – | Workbook column letter of the value. |
@@ -62,7 +62,7 @@ values; they are emitted **once** per date, not duplicated.
 | `air_tmin_c` | float | °C | Minimum air temperature. |
 | `air_tmax_c` | float | °C | Maximum air temperature. |
 | `air_temperature_12_14_c` | float | °C | Midday air temperature (12:00–14:00). |
-| `provenance_status` | string | – | Provenance label (default `unconfirmed`). |
+| `provenance_status` | string | – | `confirmed_empirical` for the confirmed authoritative workbook; `unconfirmed` for other workbooks. |
 | `source_sheet` | string | – | Source worksheet (`Лист1`). |
 | `source_row` | int | – | Workbook row used (from the V1 block). |
 
@@ -77,7 +77,7 @@ One row per plant-level harvest record (expected: 40 = 20 plants × 2 variants).
 | `plant_id` | string | – | Productivity plant column label `P1`–`P20`. |
 | `pod_count` | float | count | Number of pods. |
 | `yield_g` | float | g | Yield per plant in grams. |
-| `provenance_status` | string | – | Provenance label (default `unconfirmed`). |
+| `provenance_status` | string | – | `confirmed_empirical` for the confirmed authoritative workbook; `unconfirmed` for other workbooks. |
 | `source_sheet` | string | – | Source worksheet (`Лист1`). |
 | `pod_count_source_row` | int | – | Workbook row of the pod count (10 for V1, 22 for V2). |
 | `yield_source_row` | int | – | Workbook row of the yield (11 for V1, 23 for V2). |
@@ -89,4 +89,18 @@ One row per plant-level harvest record (expected: 40 = 20 plants × 2 variants).
   (`P1`–`P20`) are **separate namespaces**. The project does not assume that
   `Lk` and `Pk` refer to the same physical plant.
 - The two variants (`V1`, `V2`) are anonymous; no management practices are
-  inferred from their labels.
+  inferred from their labels. Treatment definitions remain confidential.
+
+## 6. Data classes and derived values
+
+- Direct field measurements: `leaf_temperature_c`, `air_tmin_c`, `air_tmax_c`,
+  `air_temperature_12_14_c`, phenological stage, `pod_count` and `yield_g`.
+  These carry `confirmed_empirical` provenance for the authoritative workbook.
+- Derived variables: `delta_temperature_c` and the descriptive summary tables.
+  They are computed from confirmed measurements and keep the
+  `confirmed_empirical` source provenance, but they are not direct observations.
+- Satellite-derived indices (native 10 m NDVI, SAVI, MSAVI2) are labelled
+  `satellite_derived`; reconstructed 2.5 m products are labelled
+  `model_reconstructed`. Neither is a field measurement.
+- Synthetic mixed-pixel and Taylor experiments are labelled
+  `synthetic_mathematical_experiment` and are never treated as field data.

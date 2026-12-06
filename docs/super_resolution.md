@@ -77,8 +77,14 @@ Results are saved to:
 - Clean-environment installation remains untested.
 - Output masking does not eliminate potential influence
   of invalid neighboring pixels during model inference.
+- Field data provenance is confirmed_empirical; the
+  reconstructed products are model-derived and are not
+  empirical field measurements.
+- The 2.5 m grid is a reconstructed resolution, not an
+  independently validated spatial accuracy.
 
 ## Next phase
 
-Calculate NDVI, SAVI and MSAVI2 on the reconstructed
-2.5 m grid and compare them with native 10 m results.
+NDVI, SAVI and MSAVI2 are calculated on the reconstructed
+2.5 m grid and compared with the native 10 m results in
+`docs/spatial_analysis.md`.

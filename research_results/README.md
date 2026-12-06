@@ -21,8 +21,14 @@ phenological development and productivity.
 
 ## Data status
 
-These results are preliminary. Source provenance remains unconfirmed
-for some experimental records. Correlations are exploratory and
-should not be interpreted as causal evidence.
+Field measurements come from the confirmed authoritative workbook and carry
+`confirmed_empirical` provenance. The researcher confirmed the empirical origin
+of that workbook; the confirmation was not independently verified by this
+project. Other workbooks are not automatically classified as empirical. Native
+satellite indices are labelled `satellite_derived`; reconstructed satellite
+products are labelled `model_reconstructed` and are model-derived. Model
+normalization and spatial accuracy remain unconfirmed and are tracked separately.
+Correlations are exploratory and should not be interpreted as causal evidence.
 
-Experimental variants are identified as V1 and V2.
+Experimental variants are identified as V1 and V2 only; treatment definitions
+remain confidential.

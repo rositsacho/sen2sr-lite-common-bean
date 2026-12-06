@@ -353,5 +353,8 @@ Q &= (2N-1)^2+8R.
 - Extreme NDVI values are preserved; threshold results are diagnostics, not
   preprocessing.
 - No SEN2SR-Lite inference or model-input normalisation was applied.
-- Field-data provenance remains `unconfirmed`.
+- Field data provenance is `confirmed_empirical`; synthetic mixed-pixel and
+  Taylor experiments remain separate `synthetic_mathematical_experiment` values.
+- Satellite model-normalization assumptions remain `unconfirmed` and are
+  reported separately from field provenance.
 - No physiological measurement or satellite observation was fabricated.
